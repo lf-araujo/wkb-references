@@ -1,0 +1,8 @@
+{
+  "name": "wkb-references",
+  "version": "0.1.0",
+  "description": "Reference tools for manuscripts (citations, BibTeX lookups)",
+  "kind": "native",
+  "entry": "references.nim",
+  "requires": []
+}

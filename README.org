@@ -1,0 +1,11 @@
+#+TITLE: wkb-references
+
+Reference tools for manuscripts (citations, BibTeX lookups).
+
+A package for [[https://github.com/lf-araujo/wkbenchless][wkbenchless]]. Install it from the editor with
+=M-x package-install= (or =wkbenchless ctl package-install wkb-references=).
+
+* What it does
+Reference context at point: on a =[cite:@key]= citation, =cite-context= shows
+your notes, your manuscript prose citing it, and the paper itself; plus
+=cite-prose=, =cite-notes=, =cite-paper=, =cite-reindex= and =zotero-search=.
