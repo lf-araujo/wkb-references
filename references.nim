@@ -8,7 +8,7 @@
 ##   cite-reindex          rebuild the manuscript prose index
 ##   zotero-search         search the whole library for the selection / word at point
 ##
-## The same are scriptable as `wkbctl` verbs (see src/wkbctrl.nim). Corpus roots
+## The same are scriptable as `wkbenchless ctl` verbs (see src/wkbctrl.nim). Corpus roots
 ## come from `gCorpusRoots` (config), `$WKB_CORPUS`, or the open file's directory.
 ## See src/wkbref.nim.
 
