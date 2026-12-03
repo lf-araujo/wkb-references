@@ -20,6 +20,10 @@ proc keyAt(app: App): string =
   keyAtPoint(app.ed.getLineText(app.ed.currentLine), app.ed.currentCol)
 
 proc citeContextCmd(app: var App) =
+  ## Everything on the citation at the cursor ([cite:@key]) in the
+  ## *cite-context* buffer: your Zotero notes on it, your own paragraphs
+  ## that cite it in your other files, and the paper's full text if Zotero
+  ## has it as markdown.
   let key = keyAt(app)
   if key.len == 0:
     app.msg = "cite-context: put the cursor on a [cite:@key] citation"; return
@@ -36,6 +40,8 @@ proc citeContextCmd(app: var App) =
             "  (C-c C-o on a file:line to open)"
 
 proc citeProseCmd(app: var App) =
+  ## Your own paragraphs that cite the key at the cursor, across your
+  ## files around this one, newest first (in *cite-context*).
   let key = keyAt(app)
   if key.len == 0:
     app.msg = "cite-prose: put the cursor on a [cite:@key] citation"; return
@@ -45,6 +51,7 @@ proc citeProseCmd(app: var App) =
             (if occs.len == 1: "" else: "s")
 
 proc citeNotesCmd(app: var App) =
+  ## Your Zotero notes on the item cited at the cursor (in *cite-context*).
   let key = keyAt(app)
   if key.len == 0:
     app.msg = "cite-notes: put the cursor on a [cite:@key] citation"; return
@@ -54,6 +61,8 @@ proc citeNotesCmd(app: var App) =
             (if notes.len == 1: "" else: "s")
 
 proc citePaperCmd(app: var App) =
+  ## The cited paper's full text, when Zotero holds it as a markdown
+  ## attachment (Mktero's source.md): its path and a preview.
   let key = keyAt(app)
   if key.len == 0:
     app.msg = "cite-paper: put the cursor on a [cite:@key] citation"; return
@@ -63,7 +72,8 @@ proc citePaperCmd(app: var App) =
             (if papers.len > 0: "paper full text" else: "no attached Markdown")
 
 proc zoteroSearchCmd(app: var App) =
-  ## Query = the selection, else the word at point. Results in *zotero-search*.
+  ## Search your Zotero library for the selection (else the word at the
+  ## cursor); the matches, with their citekeys, open in *zotero-search*.
   var q = app.ed.getSelectedText().strip
   if q.len == 0: q = wordAtCursor(app)
   if q.len == 0:
@@ -77,6 +87,8 @@ proc zoteroSearchCmd(app: var App) =
             (if hits.len == 1: "" else: "es")
 
 proc citeReindexCmd(app: var App) =
+  ## Rebuild the index of the citations in your files, used by cite-prose
+  ## and cite-context (it is otherwise built once, when first needed).
   app.msg = "cite-context: reindexing corpus …"
   app.msg = "cite-context: indexed " & $reindexProse(app.filePath) & " citekeys"
 
